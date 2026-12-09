@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Systems from '../components/Systems.astro';
+import Stack from '../components/Stack.astro';
+import About from '../components/About.astro';
+import Repair from '../components/Repair.astro';
+import Loader from '../components/Loader.astro';
+import Contact from '../components/Contact.astro';
+import { me } from '../data/site';
+---
+<Base title={`${me.name} · WordPress Expert`}>
+  <Loader />
+  <Nav />
+  <main>
+    <Hero />
+    <Marquee />
+    <About />
+    <Systems />
+    <Repair />
+    <Stack />
+    <Contact />
+  </main>
+  <script is:inline>
+  {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add(e.target.classList.contains('layer') ? 'seen' : 'in');
+      io.unobserve(e.target);
+    }), { threshold: .15 });
+    document.querySelectorAll('.rv, .layer').forEach(el => io.observe(el));
+
+    // scroll progress bar in the header
+    const hdr = document.querySelector('header');
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      hdr.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // the exploded stack leans toward the pointer
+    const fig = document.getElementById('stackfig');
+    if (fig && !still && matchMedia('(pointer: fine)').matches) {
+      addEventListener('pointermove', e => {
+        const b = fig.getBoundingClientRect();
+        const mx = Math.max(-1, Math.min(1, (e.clientX - (b.left + b.width / 2)) / (b.width / 1.2)));
+        const my = Math.max(-1, Math.min(1, (e.clientY - (b.top + b.height / 2)) / (b.height / 1.2)));
+        fig.style.setProperty('--mx', mx.toFixed(3)); fig.style.setProperty('--my', my.toFixed(3));
+      }, { passive: true });
+    }
+
+    // count up the years badge
+    const yrs = document.getElementById('yrs');
+    if (yrs && !still) {
+      const to = +yrs.dataset.to, t0 = performance.now() + 1600;
+      yrs.textContent = '0';
+      const step = now => {
+        const k = Math.min(1, Math.max(0, (now - t0) / 1200));
+        yrs.textContent = Math.round(to * (1 - (1 - k) ** 3));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // intro reveal
+    const html = document.documentElement, ld = document.getElementById('loader');
+    if (!html.classList.contains('ready')) setTimeout(() => html.classList.add('ready'), 1550);
+    setTimeout(() => ld?.remove(), 2500);
+
+    // custom cursor ring
+    const cur = document.getElementById('cur');
+    if (cur && matchMedia('(pointer: fine)').matches && !still) {
+      let x = -100, y = -100, cx = x, cy = y;
+      addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; cur.classList.add('on'); }, { passive: true });
+      document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+      const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.setProperty('--cx', cx + 'px'); cur.style.setProperty('--cy', cy + 'px'); requestAnimationFrame(loop); };
+      loop();
+      document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.row,.slab,.tags li,#tilt')));
+    }
+
+    // 3D tilt on the about card
+    const tilt = document.getElementById('tilt');
+    if (tilt && !still) {
+      tilt.addEventListener('pointermove', e => {
+        const b = tilt.getBoundingClientRect();
+        tilt.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 22 + 'deg');
+        tilt.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 22 + 'deg');
+      });
+      tilt.addEventListener('pointerleave', () => { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+    }
+
+    // scroll-driven site repair story
+    const rep = document.getElementById('repair');
+    if (rep) {
+      const steps = JSON.parse(rep.dataset.steps), lis = rep.querySelectorAll('.steps li');
+      const sc = document.getElementById('score'), ldt = document.getElementById('load'), ring = rep.querySelector('.ring'), cs = document.getElementById('curstep'), tr = rep.querySelector('.track');
+      let last = -1;
+      const upd = () => {
+        const r = rep.getBoundingClientRect(), span = r.height - innerHeight;
+        const p = Math.max(0, Math.min(1, -r.top / (span > 0 ? span : 1)));
+        const s = Math.min(4, Math.floor(p * 5.001));
+        const e = p * p * (3 - 2 * p), score = Math.round(12 + 86 * e);
+        sc.textContent = score; ldt.textContent = (9.8 - 8.9 * e).toFixed(1);
+        ring.style.setProperty('--sc', score);
+        ring.style.setProperty('--gc', score < 50 ? '#e5484d' : score < 90 ? '#f59f00' : '#2f9e44');
+        tr.style.setProperty('--rp', p.toFixed(4));
+        lis.forEach((li, i) => li.classList.toggle('done', i < s || (s === 4 && p > .97)));
+        if (s !== last) {
+          last = s; rep.dataset.s = s;
+          cs.innerHTML = '';
+          const b = document.createElement('b'); b.textContent = steps[s].t;
+          cs.append(b, ' ' + steps[s].d);
+        }
+      };
+      addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    }
+
+    // copy email
+    const cp = document.getElementById('copy');
+    cp?.addEventListener('click', async () => {
+      const mail = document.querySelector('.mail').textContent;
+      try { await navigator.clipboard.writeText(mail); cp.textContent = 'Copied ✓'; }
+      catch { cp.textContent = mail; }
+      setTimeout(() => cp.textContent = 'Copy email', 2200);
+    });
+  }
+  </script>
+</Base>

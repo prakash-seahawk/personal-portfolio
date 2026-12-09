@@ -1,0 +1,23 @@
+---
+import { marquee } from '../data/site';
+const half = Math.ceil(marquee.length / 2);
+const rows = [marquee.slice(0, half), marquee.slice(half)];
+---
+<div class="mq" aria-label="Tools and SDKs I work with">
+  {rows.map((r, ri) => (
+    <div class={`row r${ri}`}>
+      <ul>{[...r, ...r].map((m, i) => <li aria-hidden={i >= r.length ? 'true' : undefined}>{m}</li>)}</ul>
+    </div>
+  ))}
+</div>
+<style>
+.mq{background:var(--deep);color:#fff;padding:18px 0;transform:rotate(-1.5deg);margin:0 -2vw;overflow:hidden}
+.row{overflow:hidden}
+ul{list-style:none;margin:0;padding:6px 0;display:flex;width:max-content;animation:slide 38s linear infinite}
+.r1 ul{animation-direction:reverse;animation-duration:44s}
+.mq:hover ul{animation-play-state:paused}
+li{font:700 clamp(18px,2.2vw,26px) Sora,sans-serif;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+li::after{content:'';width:10px;height:10px;border-radius:2px;background:var(--lime);transform:rotate(45deg);margin-right:-22px}
+.r1 li{color:color-mix(in srgb,#fff 60%,transparent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>

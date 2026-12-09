@@ -1,0 +1,30 @@
+---
+import { me } from '../data/site';
+---
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="kick rv">Available for one-off fixes and ongoing maintenance</p>
+    <h2 class="rv" style="--d:1">Hacked, slow or out of date? Let's fix it.</h2>
+    <div class="row rv" style="--d:2">
+      <a class="mail" href={`mailto:${me.email}`}>{me.email}</a>
+      <button id="copy" type="button">Copy email</button>
+    </div>
+  </div>
+  <footer class="wrap foot">
+    <span>© {new Date().getFullYear()} {me.name}</span>
+    <span>Built with Claude Code + Astro</span>
+  </footer>
+</section>
+<style>
+.contact{background:var(--deep);color:#fff;padding-top:clamp(64px,9vw,128px);position:relative;overflow:hidden}
+.contact::after{content:'';position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:60px solid var(--lime);opacity:.12;animation:spin2 30s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg) scale(1.1)}}
+.kick{margin:0 0 18px;color:var(--lime);font-weight:700}
+h2{font-size:clamp(40px,7vw,88px);max-width:14ch}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:40px}
+.mail{font:700 clamp(20px,3vw,34px) Sora,sans-serif;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0% 4px no-repeat;padding-bottom:6px;transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+.mail:hover{background-size:100% 4px}
+button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--lime);color:#191a3d;font:700 16px 'DM Sans',sans-serif;cursor:pointer;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:clamp(64px,9vw,120px);padding-block:24px 32px;border-top:1px solid rgba(255,255,255,.15);font-size:15px;color:#b9bbe6;position:relative;z-index:1}
+</style>

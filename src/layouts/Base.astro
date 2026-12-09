@@ -1,0 +1,41 @@
+---
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script is:inline>{const h=document.documentElement;h.classList.add("js");try{if(sessionStorage.getItem("pk-seen"))h.classList.add("seen","ready");else sessionStorage.setItem("pk-seen","1")}catch(e){h.classList.add("seen","ready")}if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("ready")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="claude:search" content="Personal site of a WordPress expert and PHP developer offering hacked site repair, speed optimization, updates and maintenance, built around an exploded 3D stack of technology layers in indigo and lime. Visitors see his WordPress services, scroll down through the stack from front end to cloud with a depth gauge, read how he works and get in touch. Resembles a layered cross-section or developer portfolio." />
+<meta name="description" content="Prakash Kadiya — WordPress expert: hacked site repair, optimization, updates, maintenance and support. 10+ years." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style is:global>
+/* VOICE: warm, confident, ten years of craft
+   IDEA: the full stack as a sliced, layered object — explode it, then drill down through it
+   PICTURE: an isometric stack of five slabs that assembles itself and leans toward the pointer
+   COLOUR+TYPE: PHP indigo dominant, deep indigo support, lime accent fills; Sora + DM Sans
+   LAYOUT: hero stack, tool marquee, systems index, seven deepening layer bands, approach, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121331);--ink:light-dark(#191a3d,#ecebff);--muted:light-dark(#5a5c86,#a9abd6);--ind:light-dark(#5b5fc7,#8b8ff0);--deep:light-dark(#23245e,#0b0c24);--lime:#d4ff3f;--line:light-dark(#e3e3f3,#2a2c55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,'DM Sans',sans-serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,112px) 0}
+:focus-visible{outline:3px solid var(--ind);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<slot />
+</body>
+</html>

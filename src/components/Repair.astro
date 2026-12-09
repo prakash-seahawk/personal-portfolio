@@ -1,0 +1,157 @@
+---
+const steps = [
+  { t: 'Scan & diagnose', d: 'Find every infected file, rogue admin user and spam link.' },
+  { t: 'Remove malware', d: 'Clean the code and database, close the backdoors, clear blacklist warnings.' },
+  { t: 'Update everything', d: 'WordPress core, themes and plugins brought up to date, safely.' },
+  { t: 'Optimize speed', d: 'Caching, images and database tuned until pages load in a blink.' },
+  { t: 'Back up & monitor', d: 'Daily backups and security checks so it stays fixed.' },
+];
+const plugins = ['Theme', 'Forms', 'SEO'];
+---
+<section id="repair" class="repair" data-s="0" data-steps={JSON.stringify(steps)}>
+  <div class="stick">
+    <div class="wrap grid">
+      <div class="side">
+        <p class="kick">How I fix a hacked site</p>
+        <h2>Scroll to watch a broken site come back to life</h2>
+        <ol class="steps">
+          {steps.map((s, i) => (
+            <li style={`--i:${i}`}>
+              <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg><b>{i + 1}</b></span>
+              <div><h3>{s.t}</h3><p>{s.d}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="cur-step" id="curstep" aria-live="polite"><b>{steps[0].t}</b> {steps[0].d}</p>
+      </div>
+
+      <div class="stage">
+        <div class="mock" aria-label="Illustration of a WordPress site going from hacked to repaired">
+          <div class="bar"><i></i><i></i><i></i><span class="url"><span class="lock"></span>yoursite.com</span></div>
+          <div class="warn"><b>⚠ Warning:</b> this site may be hacked</div>
+          <div class="page">
+            <div class="nav blk"><span class="logo"></span><span></span><span></span><span></span></div>
+            <div class="herob blk"><div class="img"></div><div class="lines"><span></span><span></span><span></span><em class="spam">Free prizes! Click here</em></div></div>
+            <div class="cards">
+              {[0, 1, 2].map(i => <div class="card blk" style={`--j:${i}`}><div class="ph"></div><span></span><span></span></div>)}
+            </div>
+            <div class="plugs">
+              {plugins.map(p => <span class="plug"><i></i>{p}<em class="old">Outdated</em><em class="new">Up to date</em></span>)}
+            </div>
+          </div>
+          <div class="safe">✓ Backed up today · Monitored</div>
+        </div>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="ring"><b id="score">12</b></div>
+          <div class="g-txt"><span>Speed score</span><strong><span id="load">9.8</span>s load</strong></div>
+        </div>
+        <p class="ill">Illustration</p>
+      </div>
+    </div>
+    <div class="track" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<style>
+.repair{height:300vh;position:relative;background:var(--bg)}
+.stick{position:sticky;top:69px;height:calc(100vh - 69px);display:flex;align-items:center;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
+.kick{margin:0 0 10px;color:var(--ind);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,44px)}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:10px 12px;border-radius:14px;transition:background .4s,opacity .4s;opacity:.45}
+.steps h3{font-size:18px;margin:6px 0 2px}
+.steps p{margin:0;font-size:15px;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .5s}
+.tick{position:relative;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 15px Sora,sans-serif;transition:background .4s,border-color .4s}
+.tick svg{position:absolute;width:22px;fill:none;stroke:#191a3d;stroke-width:3;stroke-linecap:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s .1s}
+/* active step */
+.repair[data-s="0"] .steps li:nth-child(1),.repair[data-s="1"] .steps li:nth-child(2),.repair[data-s="2"] .steps li:nth-child(3),.repair[data-s="3"] .steps li:nth-child(4),.repair[data-s="4"] .steps li:nth-child(5){background:color-mix(in srgb,var(--ind) 10%,transparent);opacity:1}
+.repair[data-s="0"] .steps li:nth-child(1) p,.repair[data-s="1"] .steps li:nth-child(2) p,.repair[data-s="2"] .steps li:nth-child(3) p,.repair[data-s="3"] .steps li:nth-child(4) p,.repair[data-s="4"] .steps li:nth-child(5) p{max-height:60px}
+/* done steps */
+.steps li.done{opacity:1}
+.steps li.done .tick{background:var(--lime);border-color:var(--lime)}
+.steps li.done .tick svg{stroke-dashoffset:0}
+.steps li.done .tick b{opacity:0}
+
+.stage{position:relative}
+.mock{border-radius:16px;border:1.5px solid var(--line);background:light-dark(#fff,#1a1b40);box-shadow:0 30px 60px -30px rgba(25,26,61,.45);overflow:hidden;transition:box-shadow .6s}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.url{margin-left:10px;flex:1;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--ind) 8%,transparent);font-size:13px;color:var(--muted)}
+.lock{width:9px;height:9px;border-radius:2px;background:#e5484d;transition:background .5s}
+.warn{background:#e5484d;color:#fff;font-size:14px;padding:10px 14px;max-height:60px;transition:max-height .5s,padding .5s;overflow:hidden;white-space:nowrap}
+.page{padding:16px;display:grid;gap:14px}
+.blk{transition:transform .7s cubic-bezier(.3,1.4,.5,1),filter .6s}
+.nav{display:flex;gap:10px;align-items:center}
+.nav span{height:8px;width:40px;border-radius:4px;background:var(--line)}
+.nav .logo{width:28px;height:28px;border-radius:8px;background:var(--ind);margin-right:auto}
+.herob{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}
+.img{height:clamp(90px,13vw,140px);border-radius:10px;background:linear-gradient(100deg,var(--line) 30%,color-mix(in srgb,var(--line) 40%,#fff) 50%,var(--line) 70%) 0 0/200% 100%;animation:shim 1.2s linear infinite;position:relative;overflow:hidden}
+@keyframes shim{to{background-position:-200% 0}}
+.img::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 75% 30%,var(--lime) 0 14%,transparent 15%),linear-gradient(160deg,transparent 55%,#2c2e74 56%),linear-gradient(200deg,var(--ind),#8b8ff0);opacity:0;transition:opacity .7s}
+.lines{display:grid;gap:8px}
+.lines span{height:10px;border-radius:5px;background:var(--line)}
+.lines span:first-child{height:16px;width:85%;background:var(--ink);opacity:.8}
+.lines span:nth-child(3){width:60%}
+.spam{font-style:normal;font-size:12px;font-weight:700;color:#e5484d;background:#e5484d1f;padding:4px 8px;border-radius:6px;justify-self:start;transition:opacity .4s,transform .4s;animation:flick .9s steps(2) infinite}
+@keyframes flick{50%{opacity:.4}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px}
+.card .ph{height:44px;border-radius:6px;background:var(--line);transition:background .6s}
+.card span{height:7px;border-radius:4px;background:var(--line)}
+.card span:last-child{width:60%}
+.plugs{display:flex;gap:8px;flex-wrap:wrap}
+.plug{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line)}
+.plug i{width:8px;height:8px;border-radius:50%;background:#e5484d;transition:background .4s}
+.plug em{font-style:normal;font-weight:500}
+.plug .old{color:#e5484d}.plug .new{display:none;color:#2f9e44}
+.safe{background:var(--lime);color:#191a3d;font-weight:700;font-size:14px;padding:0 14px;max-height:0;overflow:hidden;transition:max-height .5s,padding .5s}
+
+/* state 0: hacked and glitching */
+.repair[data-s="0"] .blk:nth-child(odd){transform:translate(14px,-3px) rotate(-1.6deg)}
+.repair[data-s="0"] .blk:nth-child(even),.repair[data-s="0"] .card:nth-child(2){transform:translate(-10px,4px) rotate(1.4deg)}
+.repair[data-s="0"] .page{animation:glitch 2.4s steps(1) infinite}
+@keyframes glitch{0%,86%,100%{filter:none;transform:none}88%{filter:hue-rotate(160deg) saturate(3);transform:translateX(-6px)}92%{filter:none;transform:translateX(5px) skewX(-4deg)}95%{filter:invert(.15)}}
+.repair[data-s="1"] .blk:nth-child(odd),.repair[data-s="2"] .blk:nth-child(odd){transform:translate(8px,-2px) rotate(-1deg)}
+.repair[data-s="1"] .card:nth-child(2),.repair[data-s="2"] .card:nth-child(2){transform:translate(-6px,3px) rotate(1deg)}
+/* 1+: malware gone */
+.repair:not([data-s="0"]) .warn{max-height:0;padding-block:0}
+.repair:not([data-s="0"]) .spam{opacity:0;transform:scale(.6);height:0;padding:0;margin:-4px 0}
+.repair:not([data-s="0"]) .lock{background:#2f9e44}
+/* 2+: updated */
+.repair[data-s="2"] .plug i,.repair[data-s="3"] .plug i,.repair[data-s="4"] .plug i{background:#2f9e44}
+.repair[data-s="2"] .plug .old,.repair[data-s="3"] .plug .old,.repair[data-s="4"] .plug .old{display:none}
+.repair[data-s="2"] .plug .new,.repair[data-s="3"] .plug .new,.repair[data-s="4"] .plug .new{display:inline}
+/* 3+: fast */
+.repair[data-s="3"] .img,.repair[data-s="4"] .img{animation:none}
+.repair[data-s="3"] .img::after,.repair[data-s="4"] .img::after{opacity:1}
+.repair[data-s="3"] .card .ph,.repair[data-s="4"] .card .ph{background:color-mix(in srgb,var(--ind) calc(30% + var(--j) * 25%),#fff)}
+/* 4: safe */
+.repair[data-s="4"] .safe{max-height:50px;padding-block:10px}
+.repair[data-s="4"] .mock{box-shadow:0 30px 60px -30px rgba(25,26,61,.45),0 0 0 6px color-mix(in srgb,var(--lime) 45%,transparent)}
+
+.gauge{position:absolute;right:-14px;bottom:-26px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:20px;background:var(--deep);color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.ring{--sc:12;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gc,#e5484d) calc(var(--sc) * 1%),rgba(255,255,255,.12) 0)}
+.ring::before{content:'';position:absolute;width:50px;height:50px;border-radius:50%;background:var(--deep)}
+.ring b{position:relative;font:800 20px Sora,sans-serif}
+.g-txt{display:grid;line-height:1.25}
+.g-txt span{font-size:13px;color:#b9bbe6}
+.g-txt strong{font:700 17px Sora,sans-serif;white-space:nowrap}
+.ill{position:absolute;left:0;bottom:-30px;margin:0;font-size:13px;color:var(--muted)}
+.track{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}
+.track i{display:block;height:100%;background:var(--lime);transform-origin:left;transform:scaleX(var(--rp,0))}
+@media(max-width:860px){
+  .repair{height:340vh}
+  .grid{grid-template-columns:1fr;gap:18px}
+  h2{font-size:24px}.kick{display:none}
+  .steps{margin-top:12px;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+  .steps li{grid-template-columns:1fr;padding:0;background:none!important;justify-items:center}
+  .steps li div{display:none}
+  .stage{max-width:520px;margin:0 auto 30px;width:100%}
+  .gauge{right:-4px;bottom:-22px;padding:8px 14px 8px 8px}.ring{width:52px;height:52px}.ring::before{width:40px;height:40px}
+  .ill{display:none}
+}
+.cur-step{display:none;margin:12px 0 0;font-size:15px;color:var(--muted);min-height:3em}
+.cur-step b{color:var(--ink)}
+@media(max-width:860px){.cur-step{display:block}}
+</style>

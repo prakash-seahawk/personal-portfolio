@@ -1,0 +1,59 @@
+---
+import { me, principles } from '../data/site';
+const orbit = ['WordPress', 'PHP', 'MySQL', 'jQuery', 'cPanel', 'AWS'];
+---
+<section id="about" class="band about">
+  <div class="wrap grid">
+    <div class="portrait rv" id="tilt">
+      <div class="card">
+        {me.photo
+          ? <img src={me.photo} alt={me.name} />
+          : <div class="mono" aria-hidden="true"><span class="wave">👋</span><b>PK</b></div>}
+        <div class="tagline">{me.name}<small>{me.title[0]}</small></div>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        {orbit.map((o, i) => <span style={`--a:${i * (360 / orbit.length)}deg`}><em>{o}</em></span>)}
+      </div>
+    </div>
+
+    <div class="text">
+      <p class="kick rv">About me</p>
+      <h2 class="rv" style="--d:1">Hi, I'm Prakash. I look after WordPress sites like they're my own.</h2>
+      <p class="rv" style="--d:2">I've spent {me.years}+ years building dynamic, responsive websites with HTML, PHP, MySQL, CSS, jQuery and AJAX, and many of them carry complex functionality: ecommerce, learning management, accounting, online payments, scheduling, CRM and content management.</p>
+      <p class="rv" style="--d:3">These days most of my work is keeping WordPress sites healthy. When something breaks, gets hacked or slows down, I'm the person who fixes it, and then makes sure it stays fixed.</p>
+      <ul class="habits">
+        {principles.map((p, i) => (
+          <li class="rv" style={`--d:${i + 3}`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{p.title}</h3><p>{p.body}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.portrait{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;perspective:900px;container-type:inline-size}
+.card{position:absolute;inset:14%;border-radius:32px;background:var(--deep);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:18px 18px 0 var(--lime);transform-style:preserve-3d}
+.card img{width:100%;height:100%;object-fit:cover}
+.mono{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3a3ca0,transparent 60%),var(--deep)}
+.mono b{font:800 clamp(80px,12vw,140px)/1 Sora,sans-serif;color:var(--lime);letter-spacing:-.04em;transform:translateZ(40px)}
+.wave{position:absolute;top:16%;right:16%;font-size:40px;transform-origin:70% 80%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-10deg)}}
+.tagline{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;font:700 18px Sora,sans-serif;display:grid}
+.tagline small{font:500 13px 'DM Sans',sans-serif;color:var(--lime)}
+.orbit{position:absolute;inset:0;animation:spin 28s linear infinite;pointer-events:none}
+.orbit span{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translateY(-46cqw) rotate(calc(-1 * var(--a)))}
+.orbit em{display:block;font-style:normal;translate:-50% -50%;padding:7px 13px;border-radius:999px;background:var(--bg);border:1.5px solid var(--ind);color:var(--ind);font-weight:700;font-size:14px;white-space:nowrap;animation:spin 28s linear infinite reverse;box-shadow:0 6px 16px -8px rgba(25,26,61,.4)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kick{margin:0 0 12px;color:var(--ind);font-weight:700}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:20px}
+.text>p{color:var(--muted);margin:0 0 14px;max-width:60ch}
+.habits{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.habits li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding-top:14px;border-top:1.5px solid var(--line)}
+.n{font:800 15px Sora,sans-serif;color:var(--ind);padding-top:2px}
+.habits h3{font-size:19px;margin-bottom:4px}
+.habits p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.portrait{max-width:360px}}
+</style>

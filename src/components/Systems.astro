@@ -1,0 +1,47 @@
+---
+import { services, built } from '../data/site';
+---
+<section id="services" class="band">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="rv">WordPress services</h2>
+      <p class="rv" style="--d:1">Hacked, slow, out of date or just needs looking after? Here is what I take care of. Hover a row for the detail.</p>
+    </div>
+    <ol class="list">
+      {services.map((s, i) => (
+        <li class="row rv" style={`--d:${i % 4}`} tabindex="0">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.name}</h3>
+          <p>{s.note}</p>
+          <span class="arr" aria-hidden="true">→</span>
+        </li>
+      ))}
+    </ol>
+    <div class="built rv">
+      <p>Also built from the ground up</p>
+      <ul>{built.map(b => <li>{b}</li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
+.top p{margin:0;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.row{position:relative;isolation:isolate;display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:22px 16px;border-bottom:1.5px solid var(--ink);overflow:hidden;cursor:default;outline:none}
+.row::before{content:'';position:absolute;inset:0;background:var(--deep);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.num{font:600 15px Sora,sans-serif;color:var(--ind);transition:color .3s}
+h3{font-size:clamp(24px,3.4vw,44px);transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.row p{margin:0;font-size:16px;color:var(--muted);opacity:0;transform:translateX(24px);transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
+.arr{font:800 28px Sora,sans-serif;color:var(--lime);opacity:0;transform:translateX(-16px) rotate(-45deg);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.row:hover h3,.row:focus-visible h3{color:#fff;transform:translateX(10px)}
+.row:hover .num,.row:focus-visible .num{color:var(--lime)}
+.row:hover p,.row:focus-visible p{opacity:1;transform:none;color:#d6d7ff}
+.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.built{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:36px}
+.built p{margin:0;font-weight:700}
+.built ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.built li{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--ind) 12%,transparent);font-size:15px;font-weight:500}
+@media(hover:none),(max-width:760px){.row p{opacity:1;transform:none}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.row{grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:18px 4px}.row p{grid-column:2}.arr{display:none}}
+</style>
