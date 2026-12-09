@@ -1,0 +1,21 @@
+<a href="#top" id="totop" aria-label="Back to top">
+  <svg viewBox="0 0 56 56" aria-hidden="true">
+    <circle class="track" cx="28" cy="28" r="25" />
+    <circle class="bar" cx="28" cy="28" r="25" pathLength="100" />
+  </svg>
+  <span aria-hidden="true">↑</span>
+</a>
+<style>
+#totop{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--lime);text-decoration:none;box-shadow:0 12px 28px -12px rgba(25,26,61,.6);
+  opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1),background .25s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:var(--ind)}
+#totop:hover span{animation:hop .6s ease}
+#totop svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#totop circle{fill:none;stroke-width:3}
+.track{stroke:rgba(255,255,255,.15)}
+.bar{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--sp,0) * 100)}
+#totop span{font:800 22px Sora,sans-serif;line-height:1}
+@keyframes hop{40%{transform:translateY(-6px)}}
+@media(max-width:600px){#totop{width:48px;height:48px}}
+</style>

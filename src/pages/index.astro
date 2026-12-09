@@ -8,6 +8,7 @@ import Stack from '../components/Stack.astro';
 import About from '../components/About.astro';
 import Repair from '../components/Repair.astro';
 import Loader from '../components/Loader.astro';
+import BackToTop from '../components/BackToTop.astro';
 import Contact from '../components/Contact.astro';
 import { me } from '../data/site';
 ---
@@ -23,6 +24,7 @@ import { me } from '../data/site';
     <Stack />
     <Contact />
   </main>
+  <BackToTop />
   <script is:inline>
   {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,10 +38,13 @@ import { me } from '../data/site';
     document.querySelectorAll('.rv, .layer').forEach(el => io.observe(el));
 
     // scroll progress bar in the header
-    const hdr = document.querySelector('header');
+    const hdr = document.querySelector('header'), top = document.getElementById('totop');
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - innerHeight;
-      hdr.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0);
+      const sp = h > 0 ? (scrollY / h).toFixed(4) : 0;
+      hdr.style.setProperty('--sp', sp);
+      top?.style.setProperty('--sp', sp);
+      top?.classList.toggle('show', scrollY > 600);
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -125,6 +130,13 @@ import { me } from '../data/site';
       const b = c.getBoundingClientRect();
       c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px');
     }));
+
+    // back to top: scroll smoothly and return focus to the page start
+    top?.addEventListener('click', e => {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    });
 
     // copy email
     const cp = document.getElementById('copy');

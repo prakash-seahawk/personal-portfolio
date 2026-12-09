@@ -41,6 +41,7 @@ src/
     Repair.astro      # scroll-driven repair story
     Stack.astro       # stacked skill layers
     Contact.astro
+    BackToTop.astro   # floating back-to-top button with scroll progress ring
 ```
 
 ## Deploying
