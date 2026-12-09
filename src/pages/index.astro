@@ -80,7 +80,7 @@ import { me } from '../data/site';
       document.addEventListener('pointerleave', () => cur.classList.remove('on'));
       const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; cur.style.setProperty('--cx', cx + 'px'); cur.style.setProperty('--cy', cy + 'px'); requestAnimationFrame(loop); };
       loop();
-      document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.row,.slab,.tags li,#tilt')));
+      document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,.svc,.slab,.tags li,#tilt')));
     }
 
     // 3D tilt on the about card
@@ -119,6 +119,12 @@ import { me } from '../data/site';
       };
       addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
     }
+
+    // spotlight that follows the pointer inside each service card
+    document.querySelectorAll('.svc').forEach(c => c.addEventListener('pointermove', e => {
+      const b = c.getBoundingClientRect();
+      c.style.setProperty('--mx', e.clientX - b.left + 'px'); c.style.setProperty('--my', e.clientY - b.top + 'px');
+    }));
 
     // copy email
     const cp = document.getElementById('copy');

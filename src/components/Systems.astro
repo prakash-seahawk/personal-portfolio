@@ -1,22 +1,38 @@
 ---
 import { services, built } from '../data/site';
+// one icon per service, in the same order as services in site.ts
+const icons = [
+  'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5',
+  'M4 17a8 8 0 1 1 16 0 M12 17l4.5-5.5 M7 17h.01 M17 17h.01',
+  'M20 12a8 8 0 1 1-2.3-5.7 M20 4v5h-5',
+  'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
+  'M8 10h8v5a4 4 0 0 1-8 0z M9.5 10V8a2.5 2.5 0 0 1 5 0v2 M4 13h4 M16 13h4 M5 8l3 2 M19 8l-3 2 M5 19l3-2 M19 19l-3-2',
+  'M3 8h13 M12 4l4 4-4 4 M21 16H8 M12 12l-4 4 4 4',
+  'M8 8l-4 4 4 4 M16 8l4 4-4 4 M13.5 5l-3 14',
+];
 ---
 <section id="services" class="band">
   <div class="wrap">
     <div class="top">
       <h2 class="rv">WordPress services</h2>
-      <p class="rv" style="--d:1">Hacked, slow, out of date or just needs looking after? Here is what I take care of. Hover a row for the detail.</p>
+      <p class="rv" style="--d:1">Hacked, slow, out of date, or just needs looking after? Pick what you need. I'll handle the rest.</p>
     </div>
-    <ol class="list">
+
+    <ul class="bento">
       {services.map((s, i) => (
-        <li class="row rv" style={`--d:${i % 4}`} tabindex="0">
-          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <li class={`svc rv${i === 0 ? ' lead' : ''}${i === 6 ? ' wide' : ''}`} style={`--d:${i % 3}`}>
+          <div class="head">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icons[i]} /></svg></span>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          {i === 0 && <span class="flag">Start here if your site is hacked</span>}
           <h3>{s.name}</h3>
           <p>{s.note}</p>
-          <span class="arr" aria-hidden="true">→</span>
+          <a class="go" href="#contact" aria-label={`Ask about ${s.name}`}>Ask about this <span aria-hidden="true">→</span></a>
         </li>
       ))}
-    </ol>
+    </ul>
+
     <div class="built rv">
       <p>Also built from the ground up</p>
       <ul>{built.map(b => <li>{b}</li>)}</ul>
@@ -26,22 +42,37 @@ import { services, built } from '../data/site';
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
 .top p{margin:0;color:var(--muted)}
-.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
-.row{position:relative;isolation:isolate;display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:20px;align-items:center;padding:22px 16px;border-bottom:1.5px solid var(--ink);overflow:hidden;cursor:default;outline:none}
-.row::before{content:'';position:absolute;inset:0;background:var(--deep);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.num{font:600 15px Sora,sans-serif;color:var(--ind);transition:color .3s}
-h3{font-size:clamp(24px,3.4vw,44px);transition:transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
-.row p{margin:0;font-size:16px;color:var(--muted);opacity:0;transform:translateX(24px);transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1),color .3s}
-.arr{font:800 28px Sora,sans-serif;color:var(--lime);opacity:0;transform:translateX(-16px) rotate(-45deg);transition:all .45s cubic-bezier(.2,.8,.2,1)}
-.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
-.row:hover h3,.row:focus-visible h3{color:#fff;transform:translateX(10px)}
-.row:hover .num,.row:focus-visible .num{color:var(--lime)}
-.row:hover p,.row:focus-visible p{opacity:1;transform:none;color:#d6d7ff}
-.row:hover .arr,.row:focus-visible .arr{opacity:1;transform:none}
+.bento{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;border:1.5px solid var(--line);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),color-mix(in srgb,var(--ind) 14%,transparent),transparent 70%),var(--bg);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.svc:hover{transform:translateY(-6px);border-color:var(--ind);box-shadow:0 24px 40px -28px rgba(25,26,61,.5)}
+.lead{grid-column:span 2;background:radial-gradient(320px circle at var(--mx,80%) var(--my,0%),color-mix(in srgb,var(--lime) 22%,transparent),transparent 70%),var(--deep);border-color:var(--deep);color:#fff}
+.wide{grid-column:span 2}
+.head{display:flex;justify-content:space-between;align-items:center}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--ind) 12%,transparent);transition:background .3s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.ic svg{width:28px;height:28px;fill:none;stroke:var(--ind);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:0}
+.svc:hover .ic{background:var(--lime);transform:rotate(-8deg) scale(1.06)}
+.svc:hover .ic svg{stroke:#191a3d;animation:redraw .9s ease forwards}
+@keyframes redraw{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
+.lead .ic{background:var(--lime)}
+.lead .ic svg{stroke:#191a3d}
+.num{font:700 14px Sora,sans-serif;color:var(--muted)}
+.lead .num{color:#b9bbe6}
+.flag{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#e5484d;color:#fff;font-size:13px;font-weight:700;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e5484d88}70%,100%{box-shadow:0 0 0 10px transparent}}
+h3{font-size:clamp(22px,2.2vw,28px)}
+.lead h3{font-size:clamp(28px,3.4vw,42px)}
+.svc p{margin:0;color:var(--muted);flex:1}
+.lead p{color:#d6d7ff;max-width:46ch;font-size:18px}
+.go{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--ind)}
+.go span{transition:transform .3s}
+.svc:hover .go span{transform:translateX(5px)}
+.lead .go{color:var(--lime)}
 .built{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:36px}
 .built p{margin:0;font-weight:700}
 .built ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .built li{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--ind) 12%,transparent);font-size:15px;font-weight:500}
-@media(hover:none),(max-width:760px){.row p{opacity:1;transform:none}}
-@media(max-width:760px){.top{grid-template-columns:1fr}.row{grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:18px 4px}.row p{grid-column:2}.arr{display:none}}
+@media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 1}}
+@media(max-width:640px){.top{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.lead{grid-column:auto}}
 </style>
